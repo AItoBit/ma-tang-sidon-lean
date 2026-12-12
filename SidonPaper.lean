@@ -34,6 +34,7 @@ public import SidonPaper.MainExact
 public import SidonPaper.RealCertificate
 public import SidonPaper.StrictInclusions
 public import SidonPaper.UpperBound
+public import SidonPaper.HenningYeo
 
 @[expose] public section
 

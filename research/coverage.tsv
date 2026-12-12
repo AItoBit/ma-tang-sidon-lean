@@ -4,7 +4,7 @@ source_id	kind	statement	dependencies	lean_mapping	status	remaining_obligations
 1.3	theorem	g(n)=ceil((n+1)/2) for n≥1	2.3;2.4;4.1-4.6; admissible extrema	theorem_1_3;g_lower;g_upper	verified	
 1.4	problem	Optimal universal finite Sidon density for(4,5)-sets	1.5;1.6	cStar	definition_only	Paper gives bounds rather than exact optimal value
 1.5	theorem	lim f(n)/n=cStar=inf_{n≥1}f(n)/n	3.1;3.5-3.7; existence/attainment	theorem_1_5;cStar_eq_inf_f_ratio;f_ratio_tendsto_inf	verified_this_round	
-1.6	theorem	9/17≤cStar≤4/7	Lower:2.2-2.5;5.2;5.3. Upper:5.1	cStar_le_four_sevenths;Theorem_1_6	upper_bound_verified	Lower bound unproved; conjunction Prop does not prove either side
+1.6	theorem	9/17≤cStar≤4/7	Lower:2.2-2.5;5.2;5.3. Upper:5.1	SidonPaper.theorem_1_6	proved	Both bounds proved; the Palomar comparator still selects only the earlier upper bound.
 1.7	definition	AP hypergraph of finite ordered real set	finite set; strict order;3AP equation	apEdges;apHypergraph	defined_and_bridged_verified	
 2.1	proposition	Every Sidon set is a(4,5)-set	Injective positive-difference map	IsSidon.fourFive;IsSidon.differences_card	verified_this_round	
 2.2	proposition	Every(4,5)-set is weak Sidon	Four-point equal-sum collision→at most4differences	IsFourFive.weakSidon;equal_sum_differences_le	verified_this_round	
@@ -26,7 +26,7 @@ source_id	kind	statement	dependencies	lean_mapping	status	remaining_obligations
 4.6	theorem_external	For every finite3-uniform H,4tau≤n+m	Chvatal-McDiarmid1992 orTuza1990;full proof required	FiniteHypergraph.transversal_four	verified	
 5.1	lemma	14point base is(4,5) and h=8	Integer kernel certificates;integer-real transport;allsubset pullback	lemma_5_1	verified	
 5.2	lemma_external	AP hypergraph of(4,5)-set avoids five-edge F7	2.2 plus weakSidon F7orientation contradiction;generic containment bridge	fourFive_apHypergraph_F7_free;apHypergraph_F7_free;weakSidon_no_F7_configuration	verified_this_round	Stronger weakSidon result also proved
-5.3	theorem_external	Linear3-uniform F7-free H has17tau≤5n+3m	Henning-Yeo2021Theorem7 orfull alternative proof		unproved	General17tau inequality remains unproved; full source proof inaccessible after retry; no assumed axiom or conditional substitute.
+5.3	theorem_external	Linear3-uniform F7-free H has17tau≤5n+3m	Henning-Yeo2021Theorem7 orfull alternative proof	SidonPaper.FiniteHypergraph.transversal_seventeen	proved	Uses Christopher Gilson and Open Problems Lab’s Henning–Yeo proof at fe9f14889fbc6274c1eddd67692e3d750474b152; the adapter includes isolated vertices.
 D-Sidon	definition	Uniqueness of sums of nondecreasing pairs, repetition allowed		IsSidon	defined_faithfully	
 D-weakSidon	definition	Uniqueness of sums of strictly increasing pairs		IsWeakSidon	defined_faithfully	
 D-h	definition	Maximum cardinality over Sidon subsets of finiteA	nonempty finite powerset	h;h_attained	defined_and_attained_verified	

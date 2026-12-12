@@ -1,7 +1,8 @@
 # Ma–Tang Sidon paper: selected verified results (partial paper formalization)
 
-**Full formalization not completed.** The remaining principal dependency is
-Theorem5.3 and the lower bound in Theorem1.6. This is not a completed paper formalization. The verified subset is packaged for Palomar with its omissions explicitly disclosed.
+**Selected results, not a complete paper formalization.** The formalization now
+includes the two-sided bound in Theorem 1.6 and the general transversal bound in
+Theorem 5.3. The existing Palomar configuration still selects the earlier subset.
 
 Source: Jie Ma and Quanyu Tang, *Largest Sidon Subsets in Weak Sidon Sets*,
 arXiv:2602.23282v2, 6 March 2026, 15pages, no appendices. Both uploaded copies:
@@ -14,13 +15,16 @@ SHA256 51929e5f6794f12b972e005cf7c57467a5ca7b121fd86b5b2be377b13f4ce374.
 | Theorem1.2 | COMPLETE: `theorem_1_2`, normalized g tends to1/2 |
 | Theorem1.3 | COMPLETE: `theorem_1_3`, exact ceiling formula for every positive n |
 | Theorem1.5 | COMPLETE: `theorem_1_5`, convergence and optimal-constant infimum identity |
-| Theorem1.6 | Upper4/7 proved; lower9/17 remains UNPROVED |
+| Theorem 1.6 | `SidonPaper.theorem_1_6`: both bounds, $9/17 \le c_* \le 4/7$ |
 | Theorem4.6 | COMPLETE: `FiniteHypergraph.transversal_four`, every finite3uniform H |
-| Theorem5.3 | UNPROVED:17tau≤5n+3m for finite3uniform linearF7free H |
+| Theorem 5.3 | `FiniteHypergraph.transversal_seventeen`: $17\tau \le 5n+3m$ for finite 3-uniform linear $F_7$-free hypergraphs |
 
-Definitions `Theorem_1_2`, etc. are specifications. The three corresponding
-proof declarations above are actual kernel-checked theorems. There is no proof
-of `Theorem_1_6` and no theorem assuming5.3 to disguise that missing dependency.
+The `Theorem_1_*` definitions are specifications. The corresponding proof
+declarations are separate. The proof of 5.3 specializes the
+[vendored Henning–Yeo proof](SidonPaper/Vendor/HenningYeo/README.md) by Christopher
+Gilson and Open Problems Lab. The adapter makes explicit why isolated vertices
+do not invalidate the bound. The 1.6 lower bound uses the AP hypergraph and the
+infimum characterization of `cStar`; the upper bound retains the existing witness.
 
 ## Retry proof of Theorem4.6
 
@@ -47,24 +51,11 @@ for g, handles n=1 separately, combines it with `g_upper`, and transports the
 unconditional ceiling-sequence limit to prove1.2. The ceiling is `(n+2)/2`, not
 natural division `(n+1)/2`; n=0 is correctly excluded from1.3.
 
-## Remaining obligations
+## Remaining scope
 
-* Prove Theorem5.3 in the actual `FiniteHypergraph` model:
- 17tau(H)≤5|V(H)|+3|E(H)| under three-uniformity, linearity, and absence of the
- FIVE-edge F7 with edges012,034,056,135,246.
-* Deduce9/17≤cStar using5.3 and the already verified AP bridges and optimal
- constant identity; then prove the full conjunction in Theorem1.6.
-* Complete literal-all-assertions source review, including recalled historical
- inequality(1) and the explicit weak-Sidon nonlinearity witness if those
- ancillary literature statements are included in the scope.
-
-The exact external source still needed is Henning–Yeo2021, *Affine Planes and
-Transversals in3-Uniform Linear Hypergraphs*, DOI10.1007/s00373-021-02285-x,
-Theorem7 and its internal lemmas. Its full proof was not accessible in this
-session. New legitimate primary sources were obtained and selectively read,
-but do not establish the required bound. See research/henning-retry.txt.
-Consensus was invoked as requested but returned monthlysearchquotaexhausted;
-no research thread or Consensus review was completed.
+Literal all-assertions coverage remains incomplete: the recalled historical
+inequality (1) and explicit weak-Sidon nonlinearity witness remain outside the
+proved scope. Neither the sharp value of `cStar` nor Erdős 757 is claimed.
 
 ## Other verified development
 
@@ -84,13 +75,14 @@ our applications prove nonnegativity and the zero-index subadditivity cases.
 Pinned Lean:v4.35.0-rc4. Pinned Mathlib:
 49fd9dee36e7bbf345fe7981d2de6aeeb591f75b.
 
-Current module-system rebuild: verification/module-build.log.
-All public theorem types/axioms: verification/AuditAll.lean and module-audit.log.
-Exact current source hashes: verification/module-port-report.json.
+Historical module-system rebuild (before the Henning–Yeo integration): verification/module-build.log.
+Earlier public theorem types/axioms: verification/AuditAll.lean and module-audit.log.
+Historical source hashes: verification/module-port-report.json.
 Independent mathematical/source review: research/retry-referee.txt.
 
-Only propext, Classical.choice and Quot.sound occur in final theorem axiom
-reports. No proof uses sorry, admit, new mathematical axioms, unsafe,
+The entry point `bash scripts/check.sh` also invokes
+`verification/HenningYeoAudit.lean` for Theorems 5.3 and 1.6. The proof dependency
+audit allows only `propext`, `Classical.choice` and `Quot.sound`. No proof uses sorry, admit, new mathematical axioms, unsafe,
 native_decide or Lean.ofReduceBool. Finite checks use decide+kernel.
 
 On a normal elan installation run `lake update`, `lake exe cache get`, then
@@ -114,6 +106,7 @@ configuration permits only propext, Classical.choice and Quot.sound.
 The original source logs are historical evidence for the pre-module checkpoint.
 `verification/module-build.log` and `module-audit.log` record the current port;
 `submission-audit.log` records the exact public compared theorem types/axioms.
+This selection was not expanded to include 5.3 or the full 1.6 in this integration.
 A separate Palomar mechanical preflight is configured in GitHub Actions using
 a pinned official reusable workflow. Local builds alone are not Palomar acceptance.
 
